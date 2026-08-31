@@ -1,0 +1,67 @@
+.body {
+    height: 100vh;
+    width: 100vw;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-image: url("./funny.jpeg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.joke {
+    height: 20vh;
+    min-width: 50vw;
+    position: absolute;
+   font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    top: 65vh;
+    right: 18vw;
+    background: transparent;
+    color: rgb(24, 24, 24);
+    padding-left: 5vw;
+    font-size: larger;
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.button {
+    
+    background: transparent;
+    color: black;
+    height: 14vh;
+    width: 50vw;
+    border-radius: 50px;
+    cursor: pointer;
+    padding-left: none;
+    position: absolute;
+    bottom: 15vh;
+    right: 25vw;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 3vw;
+  
+}
+.button button{
+    color: chartreuse;
+    background-color: #ff6bf3;
+    height: 7vh;
+    width: 12vw;
+    border-radius: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: large;
+    font-weight: 500;
+}
+
+.button a {
+    text-decoration: none;
+    color: red;
+}
