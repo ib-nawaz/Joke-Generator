@@ -26,25 +26,61 @@ async function get_jokes() {
     }
 }
 
+async function get_quotes() {
+    try {
+      
+        let quotes = await Promise.any([
+            fetch("https://quotesapi.prayushadhikari.com.np/api/quotes/random"),
+            fetch("https://api.animechan.io/v1/quotes/random"),
+            
+        ]);
+
+
+        let qdata = await quotes.json();
+
+        joke.innerHTML = `"${qdata.data.content}"<br><br>--- ${qdata.data.character.name}`;
+        // console.log(qdata)
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 let joke = document.querySelector(".joke")
 let btn = document.querySelector(".btn")
 let generate = document.getElementById("gen")
 copy = document.body.querySelector(".copy")
+quotes = document.body.querySelector(".quote")
 
 generate.addEventListener("click", () => {
     get_jokes()
 })
 
-copy.addEventListener("click",()=>{
+copy.addEventListener("click", () => {
     navigator.clipboard.writeText(joke.innerHTML)
-     copy.textContent="Copied !"
-    setTimeout(()=>{
-        copy.textContent="Copy"
-    },1000)
+    copy.textContent = "Copied !"
+    setTimeout(() => {
+        copy.textContent = "Copy"
+    }, 1000)
 })
 
 
+quotes.addEventListener("click", () => {
+    get_quotes()
+})
+
+copy.addEventListener("click", () => {
+    navigator.clipboard.writeText(joke.innerHTML)
+    copy.textContent = "Copied !"
+    setTimeout(() => {
+        copy.textContent = "Copy"
+    }, 1000)
+})
 
 btn.addEventListener("click", () => {
-    window.open("https://wa.me/", "_blank")
-})
+    const message = joke.innerText;
+    window.open(
+        `https://wa.me/919128341458?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+});

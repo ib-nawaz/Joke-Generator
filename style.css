@@ -10,20 +10,29 @@
     overflow: hidden;
     background-image: url("./funny.jpeg");
     background-repeat: no-repeat;
-    background-position: center;
+    background-position: center center;
     background-size: cover;
     position: relative;
-}
+    opacity: 0.80;
+    filter: contrast(250%);
+    }
 
 .joke {
+    /* background-color: red; */
+    z-index: 9999;
     width: 60%;
     min-height: 20vh;
     position: absolute;
-    top: 64vh;
+    top: 10vh;
     left: 50%;
     transform: translateX(-50%);
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    color: rgb(24, 24, 24);
+   
+    background: linear-gradient(90deg, red, blue,green,purple,aqua);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
     padding: 15px;
     font-size: clamp(15px, 1.4vw, 22px);
     font-weight: 700;
@@ -38,7 +47,7 @@
     width: 60%;
     min-height: 12vh;
     position: absolute;
-    bottom: 10vh;
+    bottom: 20vh;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -71,12 +80,12 @@
 @media (max-width: 1024px) {
     .joke {
         width: 75%;
-        top: 62vh;
+        top: 12vh;
     }
 
     .button {
         width: 80%;
-        bottom: 8vh;
+        bottom: 20vh;
     }
 
     .button button {
@@ -88,14 +97,14 @@
     .joke {
         width: 85%;
         min-height: 18vh;
-        top: 61vh;
+        top: 10vh;
         padding: 10px;
         font-size: 16px;
     }
 
     .button {
         width: 90%;
-        bottom: 7vh;
+        bottom: 20vh;
         gap: 10px;
     }
 
@@ -107,17 +116,21 @@
 }
 
 @media (max-width: 480px) {
+    .body{
+        background-position: center center;
+    }
     .joke {
         width: 92%;
         min-height: 18vh;
-        top: 60vh;
+        top: 10vh;
         padding: 8px;
         font-size: 14px;
+        font-weight:bolder;
     }
 
     .button {
         width: 95%;
-        bottom: 5vh;
+        bottom: 18vh;
         gap: 8px;
     }
 
@@ -131,15 +144,18 @@
 }
 
 @media (max-width: 350px) {
+    .body{
+        background-position: center center;
+    }
     .joke {
         width: 95%;
-        top: 58vh;
+        top: 10vh;
         font-size: 13px;
     }
 
     .button {
         width: 96%;
-        bottom: 4vh;
+        bottom: 18vh;
         gap: 5px;
     }
 
